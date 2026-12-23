@@ -304,17 +304,16 @@ for (const button of all(".listen")) {
 $("#watch").onclick = () => $("#films .screen button")?.click();
 
 // The photograph turns to colour while music plays, or at a tap. It is the next frame from the same shoot.
-const colour = $("#colour"), home = $("#home");
-home.onclick = ({ target }) => target.closest("a") || home.classList.toggle("bright");
-addEventListener("load", () => { colour.src = "photo-17.jpg"; });
+const colour = $("#colour"), portrait = $("#portrait");
+portrait.onclick = () => portrait.classList.toggle("bright");
 if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-  home.onpointermove = (event) => {
-    const box = home.getBoundingClientRect();
+  portrait.onpointermove = (event) => {
+    const box = portrait.getBoundingClientRect();
     colour.style.setProperty("--x", event.clientX - box.left + "px");
     colour.style.setProperty("--y", event.clientY - box.top + "px");
-    home.classList.add("lit");
+    portrait.classList.add("lit");
   };
-  home.onpointerleave = () => home.classList.remove("lit");
+  portrait.onpointerleave = () => portrait.classList.remove("lit");
 }
 
 // ---------- The sign in the header ----------

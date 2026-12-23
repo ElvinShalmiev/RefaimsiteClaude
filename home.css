@@ -86,12 +86,15 @@ header nav [aria-current="true"] { border-bottom-color: currentColor; }
 @keyframes leave { to { opacity: 0; visibility: hidden; } }
 
 /* ---------- First screen ---------- */
-/* Black and white at rest, colour while music plays */
 #home { position: relative; min-height: max(100svh, 34rem); display: grid; align-items: end; background: #100e09; overflow: clip; }
 .photo, .photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .photo { overflow: clip; }
-.photo img { object-fit: cover; object-position: 50% 12%; }
+.photo img { object-fit: cover; object-position: 52% 30%; }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#100e0999, transparent 22%, transparent 42%, #100e09e0 88%); }
+/* The photograph in About: black and white at rest, colour while music plays. */
+#portrait { position: sticky; top: 60px; margin-top: clamp(5rem, 7vw, 7rem); aspect-ratio: 3 / 2; overflow: clip; cursor: pointer; }
+#portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#portrait #colour { position: absolute; inset: 0; }
 #colour { opacity: 0; transform: translate(-.75%, -1.4%) scale(1.03); transition: opacity 1.4s; }
 .lit #colour { opacity: 1; mask: radial-gradient(circle 15rem at var(--x) var(--y), #000 45%, transparent); transition-duration: .4s; }
 .playing #colour, .bright #colour { opacity: 1; mask: none; }
@@ -204,9 +207,8 @@ h1 img { display: block; width: min(52rem, 78vw, 88svh); height: auto; margin: 1
 #films figcaption a { font-size: 1rem; }
 
 /* ---------- About ---------- */
-#about { display: grid; grid-template-columns: 55fr 45fr; background: var(--ink); color: var(--deep); }
-#about > img { display: block; width: 100%; height: 100%; min-height: 100%; object-fit: cover; }
-#about > div { padding: clamp(5rem, 7vw, 7rem) max(5vw, 1.25rem); max-width: 46rem; }
+#about { display: grid; grid-template-columns: 58fr 42fr; align-items: start; background: var(--ink); color: var(--deep); }
+#about > div:not(#portrait) { padding: clamp(5rem, 7vw, 7rem) max(5vw, 1.25rem); max-width: 46rem; }
 summary { min-height: 44px; width: fit-content; display: flex; align-items: center; margin-top: .5rem; font-weight: 600; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: .5em; height: .5em; margin-inline-start: .7em; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15em; }
@@ -307,8 +309,8 @@ input, textarea { display: block; width: 100%; margin-top: .35rem; padding: .7re
   #toggle { display: inline-flex; }
   .deck, #about { grid-template-columns: minmax(0, 1fr); }
   #about { scroll-margin-top: 60px; }
-  #about > img { min-height: 0; height: auto; }
-  #about > div { padding-top: 3rem; }
+  #portrait { position: relative; top: 0; margin-top: 0; }
+  #about > div:not(#portrait) { padding-top: 3rem; }
 }
 @media (max-width: 767px) {
   /* All four people stay in the picture; the name begins where it ends. */
