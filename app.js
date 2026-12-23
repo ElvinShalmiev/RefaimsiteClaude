@@ -3,7 +3,7 @@
    band.js supplies the content. index.html holds the page in English, with Hebrew in data-he attributes.
 
    Language · Opening · Wheel · Players · Releases · Films · Shows, line-up and press ·
-   Dialogs · Opening screen · Header and phone bar · Photographs · Booking */
+   Dialogs · Opening screen · The sign in the header · Header and phone bar · Photographs · Booking */
 
 // ---------- Helpers ----------
 const root = document.documentElement;
@@ -217,9 +217,11 @@ $("#records").innerHTML = band.releases.map((record) => `<article data-release="
   <p class="note">${html(record.note)}</p>
   <ol>${stops.map((stop, i) => stop.record !== record ? "" : `<li><button data-stop="${i}">
     <span class="sign" style="--i:${i}"></span><bdi>${html(stop.title)}</bdi><time>${stop.time}</time></button></li>`).join("")}</ol>
+  <p class="buy"><a class="main" href="${record.url}" target="_blank" rel="noopener">${t("Buy album", "לרכישת האלבום")}</a>
+    <span>${html(record.formats)}</span></p>
   <p class="links">
-    <a href="${record.url}">Bandcamp</a><a href="${band.spotify}">Spotify</a><a href="${record.apple}">Apple Music</a>
-    <button data-bandcamp="${record.id}">${t("Whole album", "האלבום המלא")}</button>
+    <a href="${band.spotify}">Spotify</a><a href="${record.apple}">Apple Music</a>
+    <button data-bandcamp="${record.id}">${t("Play whole album", "להאזנה לאלבום המלא")}</button>
   </p>
 </article>`).join("");
 for (const row of all("[data-stop]")) row.onclick = () => play(+row.dataset.stop, row);
@@ -314,6 +316,40 @@ if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").mat
   };
   home.onpointerleave = () => home.classList.remove("lit");
 }
+
+// ---------- The sign in the header ----------
+// Refaim are spirits: the sign leaves its place, spins mid-screen with its shades behind it, and returns.
+const seal = $("#logo img");
+$("#logo").onclick = (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || $("#spirit") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = seal.getBoundingClientRect();
+  const size = Math.min(innerWidth * .72, innerHeight * .6, 460);
+  const from = `translateY(${box.top + box.height / 2 - innerHeight / 2}px) scale(${box.width / size})`;
+  const spirit = document.createElement("div");
+  spirit.id = "spirit";
+  document.body.append(spirit);
+  const timing = { duration: 2600, fill: "both" };
+  spirit.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .75 }, { opacity: 0 }],
+    { ...timing, pseudoElement: "::before" });
+  // The sign itself comes last, on top of its shades.
+  const flights = [.1, .18, .3, 1].map((opacity, i) => {
+    const image = seal.cloneNode();
+    image.style.cssText = `width: ${size}px; height: ${size}px; opacity: ${opacity}`;
+    spirit.append(image);
+    return image.animate([
+      { transform: `${from} rotate(0turn)`, easing: "cubic-bezier(.3, 0, .2, 1)" },
+      { transform: "translateY(0) scale(1) rotate(1.5turn)", offset: .42, easing: "linear" },
+      { transform: "translateY(0) scale(1) rotate(2turn)", offset: .58, easing: "cubic-bezier(.7, 0, .3, 1)" },
+      { transform: `${from} rotate(3turn)` },
+    ], { ...timing, delay: (3 - i) * 70 });
+  });
+  seal.style.visibility = "hidden";
+  flights.at(-1).finished.catch(() => {}).then(() => {
+    seal.style.visibility = "";
+    spirit.remove();
+  });
+};
 
 // ---------- Header and phone bar ----------
 // The header gets a ground after the photograph. The phone bar stays away from the two sections that hold its actions.

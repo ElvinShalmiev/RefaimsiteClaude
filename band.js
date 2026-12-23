@@ -15,6 +15,7 @@ const band = {
 
   // Newest first. The order of the tracks is the order of the signs on the wheel.
   // Each track is [title, Bandcamp track number, length in seconds]. `album` is the Bandcamp album number.
+  // `url` is the page that sells the album; `formats` says what is on sale there.
   releases: [
     {
       id: "olam-ha-tal",
@@ -33,6 +34,7 @@ const band = {
       ],
       album: "1426302537",
       url: "https://refaim.bandcamp.com/album/olam-ha-tal",
+      formats: ["Digital", "דיגיטלי"],
       apple: "https://music.apple.com/us/album/olam-ha-tal-ep/6824051506",
     },
     {
@@ -57,6 +59,7 @@ const band = {
       ],
       album: "3935706200",
       url: "https://refaim.bandcamp.com/album/heut-3",
+      formats: ["Vinyl · Digital", "ויניל · דיגיטלי"],
       apple: "https://music.apple.com/us/album/heut/6813790930",
     },
   ],

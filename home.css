@@ -39,13 +39,17 @@ header {
   transition: background-color .25s;
 }
 header.solid { background: var(--deep); }
+header { min-height: 60px; }
 header a, header button { display: inline-flex; align-items: center; min-height: 44px; }
 header a { text-decoration: none; }
-#logo { margin-inline-end: auto; gap: .7rem; }
-#logo .seal { width: 2.6rem; height: 2.6rem; }
-#logo .name { height: 1.5rem; width: auto; opacity: 0; transition: opacity .25s; }
-.solid #logo .name { opacity: 1; }
-header nav { display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); }
+#logo { position: absolute; left: 50%; translate: -50%; }
+#logo img { width: 2.9rem; height: 2.9rem; transition: rotate .6s var(--ease); }
+@media (hover: hover) { #logo:hover img { rotate: 90deg; } }
+#spirit { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; overflow: clip; pointer-events: none; }
+#spirit > * { grid-area: 1 / 1; }
+#spirit::before { content: ""; position: absolute; inset: 0; background: #100e09d9; }
+#spirit img { position: relative; max-width: none; will-change: transform; }
+header nav { margin-inline-end: auto; display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); }
 header nav a { border-block: 2px solid transparent; }
 header nav [aria-current="true"] { border-bottom-color: currentColor; }
 #book { padding: 0 1.2rem; border-radius: 2rem; border: 1px solid var(--ink); }
@@ -157,6 +161,9 @@ h1 img { display: block; width: min(52rem, 78vw, 88svh); height: auto; margin: 1
   display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: 1rem;
   text-align: start; font-size: 1.1rem; font-weight: 500;
 }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin: 1.5rem 0 .75rem; }
+.buy .main { display: inline-flex; align-items: center; text-decoration: none; }
+.buy span { color: var(--soft); }
 #works li .sign { opacity: .8; }
 #works li .at:not([aria-current="true"]) { background: #f3e5b814; }
 #works li .at .sign { opacity: 1; }
@@ -283,6 +290,7 @@ input, textarea { display: block; width: 100%; margin-top: .35rem; padding: .7re
 @media (max-width: 1000px) {
   footer.band { padding-bottom: 5.5rem; }
   header nav, #book { display: none; }
+  #language { margin-inline-end: auto; }
   #toggle { display: inline-flex; }
   .deck, #about { grid-template-columns: minmax(0, 1fr); }
   #about { scroll-margin-top: 60px; }
