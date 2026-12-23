@@ -322,6 +322,7 @@ const places = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) inView[isIntersecting ? "add" : "delete"](target.id);
   $("header").classList.toggle("solid", !inView.has("home"));
   $("#bar").hidden = inView.has("home") || inView.has("booking");
+  $("#top").hidden = inView.has("home");
 }, { rootMargin: "-64px 0px -20% 0px" });
 places.observe(home);
 places.observe($("#booking"));

@@ -85,13 +85,14 @@
       href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="home.css?v=9661790ae408" />
+    <link rel="stylesheet" href="home.css?v=880cb17c0d58" />
     <script defer src="band.js?v=39cbaa04df97"></script>
-    <script defer src="app.js?v=b7238433d163"></script>
+    <script defer src="app.js?v=570a96602dbb"></script>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 3v18l14-9z" fill="currentColor" /></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
     </svg>
 
@@ -229,14 +230,17 @@
       <button class="main listen"><svg aria-hidden="true"><use href="#icon-play" /></svg><span></span></button>
       <button class="contact" data-he="הזמנת הופעה">Book a show</button>
     </div>
-    <aside id="dock" aria-label="Player" data-he-label="נגן" hidden>
-      <div id="screen"></div>
-      <div class="bar">
-        <strong><bdi id="playing"></bdi></strong>
-        <a id="external" target="_blank" rel="noopener"></a>
-        <button id="stop" data-he="סגירה">Close</button>
-      </div>
-    </aside>
+    <div id="corner">
+      <a id="top" href="#home" aria-label="Back to top" data-he-label="חזרה לראש העמוד" hidden><svg aria-hidden="true"><use href="#icon-up" /></svg></a>
+      <aside id="dock" aria-label="Player" data-he-label="נגן" hidden>
+        <div id="screen"></div>
+        <div class="bar">
+          <strong><bdi id="playing"></bdi></strong>
+          <a id="external" target="_blank" rel="noopener"></a>
+          <button id="stop" data-he="סגירה">Close</button>
+        </div>
+      </aside>
+    </div>
 
     <dialog id="menu" aria-label="Main menu" data-he-label="תפריט ראשי">
       <button class="close" data-he="סגירה">Close</button>
