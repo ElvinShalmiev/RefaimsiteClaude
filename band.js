@@ -2,6 +2,7 @@
 // A pair in place of a text is [English, Hebrew]. Only confirmed, public details belong here.
 const band = {
   email: "refaim.music@gmail.com",
+  bandcamp: "https://refaim.bandcamp.com/",
   spotify: "https://open.spotify.com/artist/6e7l3GftyEvEyTCDAnUQTh",
 
   // [name, role]
@@ -13,7 +14,7 @@ const band = {
   ],
 
   // Newest first. The order of the tracks is the order of the signs on the wheel.
-  // Each track is [title, start]. Starts and duration are seconds in the release's YouTube video.
+  // Each track is [title, Bandcamp track number, length in seconds]. `album` is the Bandcamp album number.
   releases: [
     {
       id: "olam-ha-tal",
@@ -24,13 +25,11 @@ const band = {
         "Released in October 2026, this four-track EP takes its name from a haiku by Japanese poet Kobayashi Issa about the fleeting nature of life.",
         "״עולם הטל״, מיני־אלבום בן ארבעה קטעים, יצא באוקטובר 2026. שמו לקוח משיר הייקו על ארעיות הקיום מאת המשורר היפני קוביאשי איסה.",
       ],
-      video: "Ih3NWo7VEX4",
-      duration: 1213,
       tracks: [
-        ["Olam Ha Tal", 0],
-        ["Klemantina", 158],
-        ["Tsiur O Chalom", 672],
-        ["Tan Katan", 980],
+        ["Olam Ha Tal", "1601430060", 159],
+        ["Klemantina", "3693939302", 514],
+        ["Tsiur O Chalom", "599843694", 308],
+        ["Tan Katan", "2355374461", 232],
       ],
       album: "1426302537",
       url: "https://refaim.bandcamp.com/album/olam-ha-tal",
@@ -45,18 +44,16 @@ const band = {
         "Heut takes its title from the Hebrew word for being. The Greek label Sound Effect Records released Refaim’s debut album in 2025.",
         "״היות״, אלבום הבכורה של רפאים, יצא ב־2025 בלייבל היווני Sound Effect Records.",
       ],
-      video: "ZsADHVbft1k",
-      duration: 2649,
       tracks: [
-        ["Kadma", 0],
-        ["Heut", 121],
-        ["Tehom Haneshia", 471],
-        ["Iboga", 816],
-        ["Tchusha", 1088],
-        ["Shir Le Tayo", 1424],
-        ["Sivuv", 1742],
-        ["Uttarakuru", 1962],
-        ["Or Va Zel", 2299],
+        ["Kadma", "1300978951", 134],
+        ["Heut", "1749165604", 338],
+        ["Tehom Haneshia", "1522796358", 345],
+        ["Iboga", "2344066583", 272],
+        ["Tchusha", "1067068422", 335],
+        ["Shir Le Tayo", "1398507901", 318],
+        ["Sivuv", "1314475461", 219],
+        ["Uttarakuru", "2631517740", 337],
+        ["Or Va Zel", "3380173300", 350],
       ],
       album: "3935706200",
       url: "https://refaim.bandcamp.com/album/heut-3",

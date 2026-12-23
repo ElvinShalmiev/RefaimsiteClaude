@@ -55,13 +55,10 @@ if (root.classList.contains("opening")) {
 // ---------- Wheel ----------
 // Fourteen signs from the Olam Ha Tal cover: thirteen tracks, then the live session.
 const stops = band.releases.flatMap((record) =>
-  record.tracks.map(([title, start], n) => ({
-    title, start, record, video: record.video,
-    time: clock((record.tracks[n + 1]?.[1] ?? record.duration) - start),
-  })),
+  record.tracks.map(([title, track, seconds]) => ({ title, track, record, time: clock(seconds) })),
 );
 const session = band.videos[0];
-stops.push({ title: say(session.title), start: 0, video: session.youtube });
+stops.push({ title: say(session.title), video: session.youtube });
 const step = 360 / stops.length;
 
 const wheel = $("#wheel"), ring = $("#ring");
@@ -149,8 +146,13 @@ wheel.addEventListener("click", (event) => {
 // ---------- Players ----------
 // One at a time, loaded only on request.
 let opener, activeFilm;
-function youtube(id, start = 0) {
-  return `https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1&playsinline=1&rel=0`;
+const youtube = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+// Bandcamp plays a single track or a whole album. Its player starts with its own button.
+function bandcamp(title, item, height) {
+  const frame = player(title + t(" on Bandcamp", " ב־Bandcamp"),
+    `https://bandcamp.com/EmbeddedPlayer/${item}/size=large/bgcol=1d1709/linkcol=f3e5b8/artwork=small/transparent=true/`);
+  frame.style.cssText = `aspect-ratio: auto; height: ${height}px`;
+  return frame;
 }
 function player(title, src) {
   const frame = document.createElement("iframe");
@@ -174,16 +176,18 @@ function markPlaying(i) {
 }
 function play(i, from) {
   select(i);
-  const { title, video, start } = stops[i];
-  openDock(player(title + t(" on YouTube", " ב־YouTube"), youtube(video, start)), title,
-    ["YouTube", `https://www.youtube.com/watch?v=${video}&t=${start}s`], from);
+  const { title, track, video } = stops[i];
+  if (track)
+    openDock(bandcamp(title, `track=${track}/tracklist=false`, 120), title,
+      ["Bandcamp", band.bandcamp + "track/" + title.toLowerCase().replaceAll(" ", "-")], from);
+  else
+    openDock(player(title + t(" on YouTube", " ב־YouTube"), youtube(video)), title,
+      ["YouTube", "https://www.youtube.com/watch?v=" + video], from);
   markPlaying(i);
 }
-function playBandcamp(record, from) {
-  const frame = player(record.title + t(" on Bandcamp", " ב־Bandcamp"),
-    `https://bandcamp.com/EmbeddedPlayer/album=${record.album}/size=large/bgcol=1d1709/linkcol=f3e5b8/artwork=small/tracklist=true/transparent=true/`);
-  frame.style.cssText = `aspect-ratio: auto; height: ${150 + record.tracks.length * 33}px`;
-  openDock(frame, record.title, ["Bandcamp", record.url], from);
+function playAlbum(record, from) {
+  openDock(bandcamp(record.title, `album=${record.album}/tracklist=true`, 150 + record.tracks.length * 33), record.title,
+    ["Bandcamp", record.url], from);
   markPlaying(-1);
 }
 function closeDock() {
@@ -215,12 +219,12 @@ $("#records").innerHTML = band.releases.map((record) => `<article data-release="
     <span class="sign" style="--i:${i}"></span><bdi>${html(stop.title)}</bdi><time>${stop.time}</time></button></li>`).join("")}</ol>
   <p class="links">
     <a href="${record.url}">Bandcamp</a><a href="${band.spotify}">Spotify</a><a href="${record.apple}">Apple Music</a>
-    <button data-bandcamp="${record.id}">${t("Bandcamp player", "נגן Bandcamp")}</button>
+    <button data-bandcamp="${record.id}">${t("Whole album", "האלבום המלא")}</button>
   </p>
 </article>`).join("");
 for (const row of all("[data-stop]")) row.onclick = () => play(+row.dataset.stop, row);
 for (const button of all("[data-bandcamp]"))
-  button.onclick = () => playBandcamp(band.releases.find(({ id }) => id === button.dataset.bandcamp), button);
+  button.onclick = () => playAlbum(band.releases.find(({ id }) => id === button.dataset.bandcamp), button);
 
 // ---------- Films ----------
 // Each plays in place of its poster.
