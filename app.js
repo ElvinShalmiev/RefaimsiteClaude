@@ -284,8 +284,14 @@ $("#coverage").innerHTML = [
 const menu = $("#menu"), request = $("#request");
 $("#toggle").onclick = () => menu.showModal();
 for (const dialog of [menu, request, $("#viewer")]) {
-  dialog.onclick = (event) => {
-    if (event.target === dialog || event.target.closest(".close, #menu nav > *")) dialog.close();
+  // Only a press that starts on the backdrop closes: not the dialog's padding, nor a text selection let go outside.
+  let outside = false;
+  dialog.onpointerdown = ({ target, clientX: x, clientY: y }) => {
+    const box = dialog.getBoundingClientRect();
+    outside = target === dialog && (x < box.left || x > box.right || y < box.top || y > box.bottom);
+  };
+  dialog.onclick = ({ target }) => {
+    if ((target === dialog && outside) || target.closest(".close, #menu nav > *")) dialog.close();
   };
 }
 for (const button of all(".contact")) button.onclick = () => request.showModal();
@@ -298,8 +304,8 @@ for (const button of all(".listen")) {
   button.onclick = () => play(0, button);
 }
 
-// Watch live scrolls to the main film and starts it.
-$("#watch").onclick = () => $("#films .screen button")?.click();
+// Watch live scrolls to the main film and starts it, unless it is playing already.
+$("#watch").onclick = () => $("#films figure:first-child .screen button")?.click();
 
 // The photograph turns to colour while music plays, or at a tap. It is the next frame from the same shoot.
 const colour = $("#colour"), home = $("#home");
@@ -338,10 +344,11 @@ const viewer = $("#viewer"), strip = $("#strip");
 const photoName = (n) => t(`Photo ${n + 1} of ${photos.length}`, `תמונה ${n + 1} מתוך ${photos.length}`);
 $("#photos").innerHTML = photos.slice(0, 7).map((id, n) => `<button aria-label="${photoName(n)}">
   <img src="photo-${id}.jpg" loading="lazy" alt=""></button>`).join("");
-let photo = 0;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let photo = 0, settle;
 function showPhoto(n, behavior = "auto") {
   photo = Math.max(0, Math.min(photos.length - 1, n));
-  strip.children[photo].scrollIntoView({ behavior, inline: "center", block: "nearest" });
+  strip.children[photo].scrollIntoView({ behavior: calm.matches ? "auto" : behavior, inline: "center", block: "nearest" });
   countPhoto();
 }
 function countPhoto() {
@@ -356,9 +363,14 @@ all("#photos button").forEach((button, n) => {
     showPhoto(n);
   };
 });
+// Count after the strip comes to rest. Midway through a scroll, quick presses of Next would be lost.
 strip.onscroll = () => {
-  photo = Math.round(strip.scrollLeft / strip.clientWidth);
-  countPhoto();
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    if (!viewer.open) return;
+    photo = Math.round(strip.scrollLeft / strip.clientWidth);
+    countPhoto();
+  }, 120);
 };
 $("#before").onclick = () => showPhoto(photo - 1, "smooth");
 $("#after").onclick = () => showPhoto(photo + 1, "smooth");

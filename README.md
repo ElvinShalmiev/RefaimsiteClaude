@@ -15,10 +15,12 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies. GitHub Pages 
 | `wheel-*.webp` | wheel artwork from the Olam Ha Tal cover |
 | `REFAIM-EPK-Clean-Online.pdf`, `REFAIM-EPK-HE.pdf` | press kits |
 
-Releases, tracks, videos, photographs, press and shows are edited only in `band.js`; a pair of texts there is English, then Hebrew. Add a show to `shows`. After changing a CSS or JS file, change its `?v=` value in `index.html`. The Hebrew page is `?lang=he`.
+Releases, tracks, videos, photographs, press and shows are edited only in `band.js`; a pair of texts there is English, then Hebrew. Add a show to `shows`. After changing a CSS or JS file, change its `?v=` value in `index.html` to the first 12 characters of `sha256sum <file>`. The Hebrew page is `?lang=he`.
 
 Players load from YouTube and Bandcamp only after a click. The booking form opens the visitor's own email app; the site stores nothing.
 
 Preview locally with `python3 -m http.server 8000`.
+
+Browser tests are in `tests/` and run on GitHub after every push. Locally: `cd tests && npm ci && npx playwright install chromium && npx playwright test`.
 
 Music, photographs, logos and artwork belong to Refaim.
