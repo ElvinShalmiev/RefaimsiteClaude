@@ -319,8 +319,8 @@ if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").mat
 
 // ---------- The sign in the header ----------
 // Refaim are spirits: the sign leaves its place, spins mid-screen with its shades behind it, and returns.
-const seal = $("#logo img");
-$("#logo").onclick = (event) => {
+const logo = $("#logo"), seal = $("#logo img");
+logo.onclick = (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || $("#spirit") ||
       matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const box = seal.getBoundingClientRect();
@@ -344,9 +344,9 @@ $("#logo").onclick = (event) => {
       { transform: `${from} rotate(3turn)` },
     ], { ...timing, delay: (3 - i) * 70 });
   });
-  seal.style.visibility = "hidden";
+  logo.classList.add("away", "found");
   flights.at(-1).finished.catch(() => {}).then(() => {
-    seal.style.visibility = "";
+    logo.classList.remove("away");
     spirit.remove();
   });
 };
